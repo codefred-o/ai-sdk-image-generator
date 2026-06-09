@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 
 export function Stopwatch({ startTime }: { startTime: number }) {
-  const [elapsed, setElapsed] = useState(0);
+  const [elapsed, setElapsed] = useState(() => Date.now() - startTime);
 
   useEffect(() => {
+    setElapsed(Date.now() - startTime);
     const interval = setInterval(() => {
       setElapsed(Date.now() - startTime);
     }, 100);
