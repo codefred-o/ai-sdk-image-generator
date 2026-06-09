@@ -168,7 +168,7 @@ export function YouTubeUrlInput({
             )}
           />
           <span id="youtube-url-description" className="sr-only">
-            Enter a YouTube video URL to auto-fill the form with the video's metadata
+            Enter a YouTube video URL to auto-fill the form with the video&apos;s metadata
           </span>
           {url && (
             <button
