@@ -19,6 +19,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { fetchYouTubeMetadata } from "@/lib/youtube-fetcher";
 
+// A real YouTube URL is well under 2 KB. Reject anything larger before it
+// reaches the regex scan in fetchYouTubeMetadata — this endpoint is public and
+// unauthenticated, so an unbounded input is a cheap CPU-exhaustion vector.
+const MAX_URL_LENGTH = 2048;
+
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const url = searchParams.get("url");
@@ -26,6 +31,13 @@ export async function GET(req: NextRequest) {
   if (!url || url.trim() === "") {
     return NextResponse.json(
       { error: "Please provide a YouTube URL." },
+      { status: 400 }
+    );
+  }
+
+  if (url.length > MAX_URL_LENGTH) {
+    return NextResponse.json(
+      { error: "Please enter a valid YouTube URL (e.g., youtube.com/watch?v=...)" },
       { status: 400 }
     );
   }
