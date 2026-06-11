@@ -111,7 +111,7 @@ export function ImageUploader({
     e.target.value = "";
   };
 
-  const handleRemove = (e: React.MouseEvent) => {
+  const handleRemove = (e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation();
     setInternalPreview(null);
     setError(null);
@@ -143,7 +143,7 @@ export function ImageUploader({
           }
           if (preview && (e.key === "Enter" || e.key === "Delete")) {
             e.preventDefault();
-            handleRemove(e as any);
+            handleRemove(e);
           }
         }}
         onDragOver={handleDragOver}
