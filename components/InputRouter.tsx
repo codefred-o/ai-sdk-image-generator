@@ -213,7 +213,7 @@ export function InputRouter({
         aria-label="Input mode selection"
         className="flex gap-1 overflow-x-auto scrollbar-hide rounded-xl bg-zinc-100 p-1 snap-x snap-mandatory"
       >
-        {TABS.map(({ id, label, Icon, implemented }, index) => {
+        {TABS.map(({ id, label, Icon, implemented }) => {
           const implementedTabs = TABS.filter(tab => tab.implemented);
           const currentIndex = implementedTabs.findIndex(tab => tab.id === id);
           
